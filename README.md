@@ -24,14 +24,38 @@ docs/
 
 ## Workflow
 
-```text
-Question set / content plan
-  -> AI answer collection
-  -> citation and evidence extraction
-  -> local artifact and run-state persistence
-  -> table sync / analyst review
-  -> media price comparison
-  -> release preflight and human approval
+```mermaid
+flowchart LR
+    A["Question Set / Content Plan"] --> B["AI Answer Collection"]
+    B --> C["Answer + Citation Extraction"]
+    C --> D["Local Artifacts<br/>SQLite / JSONL / HTML"]
+    D --> E["Table Sync<br/>Analyst Review"]
+    E --> F["Visibility Gap / Source Analysis"]
+    F --> G["Media Price Comparison"]
+    G --> H["Editor Preparation"]
+    H --> I{"Human Approval"}
+    I -- "Approved" --> J["Release Preflight"]
+    I -- "Needs Revision" --> A
+    J --> K["Manual Submit / Publish Boundary"]
+
+    subgraph Collector["geo-web-collector"]
+      B
+      C
+      D
+      E
+    end
+
+    subgraph Pricing["soft-publish-price-assistant"]
+      F
+      G
+      H
+    end
+
+    subgraph Preflight["media-release-preflight-assistant"]
+      I
+      J
+      K
+    end
 ```
 
 ## Safety Boundaries

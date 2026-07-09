@@ -12,6 +12,37 @@ GEO work requires repeated research loops: ask AI answer engines real user quest
 | `soft-publish-price-assistant` | Parses a content distribution plan, maps target media types, compares channel pricing, and prepares editor workflows. |
 | `media-release-preflight-assistant` | Encapsulates API and browser-assisted preflight checks with approval gates before any release action. |
 
+## System Flow
+
+```mermaid
+flowchart TD
+    U["Operator / Analyst"] --> Q["Question Batch<br/>or Weekly Content Plan"]
+
+    Q --> R["Run Collection Job"]
+    R --> P1["Web Providers<br/>Doubao / Qwen / DeepSeek / Yuanbao / Stub"]
+    R --> P2["API Provider<br/>Ark Doubao App"]
+    P1 --> X["Normalize Answer"]
+    P2 --> X
+    X --> V{"Valid Result?"}
+    V -- "No" --> ER["Mark Failed<br/>Retry / Resume"]
+    V -- "Yes" --> AR["Write Artifacts<br/>input / result / answer / references"]
+    AR --> DB["SQLite Job Store"]
+    AR --> JL["JSONL Result Log"]
+    AR --> RF["Reference Extraction<br/>DOM / API / Text Repair"]
+    RF --> FS["Optional Feishu Sync"]
+
+    FS --> AN["Analyst Review<br/>Visibility / Citation / Gap"]
+    AN --> CP["Content or Media Plan"]
+    CP --> MP["Compare Media Prices"]
+    MP --> EP["Prepare Editor Flow"]
+    EP --> HA{"Human Approval Gate"}
+    HA -- "Revise" --> CP
+    HA -- "Approve" --> PF["Preflight Checks<br/>budget / media / links / completion"]
+    PF --> STOP["Stop Before Payment / Final Publishing"]
+
+    ER --> Q
+```
+
 ## Reliability Controls
 
 - Persistent job store for resumability.
