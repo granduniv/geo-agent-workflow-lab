@@ -1,5 +1,13 @@
 # GEO Agent Workflow Lab
 
+<a href="assets/workflow-overview.svg">
+  <img src="assets/workflow-overview.svg" alt="GEO Agent Workflow Overview" width="100%">
+</a>
+
+<p>
+  <a href="assets/workflow-overview.svg">Open the workflow diagram full size</a>
+</p>
+
 Portfolio-grade examples for turning GEO / AI-search operations into auditable agent workflows.
 
 This repository is a sanitized public version of a local workflow system. It removes real client data, credentials, browser profiles, run logs, contracts, and private reports. The goal is to show how an operator-facing AI workflow can be decomposed into collection, evidence capture, review, pricing, and release-preflight steps.
@@ -24,38 +32,10 @@ docs/
 
 ## Workflow
 
-```mermaid
-flowchart LR
-    A["Question Set / Content Plan"] --> B["AI Answer Collection"]
-    B --> C["Answer + Citation Extraction"]
-    C --> D["Local Artifacts<br/>SQLite / JSONL / HTML"]
-    D --> E["Table Sync<br/>Analyst Review"]
-    E --> F["Visibility Gap / Source Analysis"]
-    F --> G["Media Price Comparison"]
-    G --> H["Editor Preparation"]
-    H --> I{"Human Approval"}
-    I -- "Approved" --> J["Release Preflight"]
-    I -- "Needs Revision" --> A
-    J --> K["Manual Submit / Publish Boundary"]
-
-    subgraph Collector["geo-web-collector"]
-      B
-      C
-      D
-      E
-    end
-
-    subgraph Pricing["soft-publish-price-assistant"]
-      F
-      G
-      H
-    end
-
-    subgraph Preflight["media-release-preflight-assistant"]
-      I
-      J
-      K
-    end
+```text
+Question set / content plan -> AI answer collection -> evidence review
+-> media price comparison -> editor preparation -> human approval
+-> release preflight -> stop before payment / final publishing
 ```
 
 ## Safety Boundaries

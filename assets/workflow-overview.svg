@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="860" viewBox="0 0 1680 860" role="img" aria-labelledby="title desc">
+  <title id="title">GEO Agent Workflow Overview</title>
+  <desc id="desc">A wide workflow diagram showing GEO question planning, AI answer collection, evidence capture, analyst review, media pricing, editor preparation, human approval, and release preflight.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .lane { fill: #ffffff; stroke: #d7dee9; stroke-width: 2; }
+      .laneTitle { font: 700 22px Arial, sans-serif; fill: #1b2a3d; }
+      .node { fill: #ffffff; stroke: #8aa2c0; stroke-width: 2.4; }
+      .nodeBlue { fill: #eaf3ff; stroke: #4c86c6; }
+      .nodeGreen { fill: #eaf8f0; stroke: #4b9a67; }
+      .nodeOrange { fill: #fff3e5; stroke: #d28435; }
+      .nodeRed { fill: #fff0f0; stroke: #c65b5b; }
+      .nodeText { font: 700 22px Arial, sans-serif; fill: #122033; }
+      .subText { font: 18px Arial, sans-serif; fill: #506174; }
+      .smallText { font: 16px Arial, sans-serif; fill: #647386; }
+      .arrow { stroke: #63758a; stroke-width: 3; fill: none; marker-end: url(#arrowHead); }
+      .loop { stroke: #c65b5b; stroke-width: 3; fill: none; stroke-dasharray: 9 7; marker-end: url(#arrowHeadRed); }
+      .label { font: 700 16px Arial, sans-serif; fill: #63758a; }
+      .title { font: 800 36px Arial, sans-serif; fill: #142033; }
+      .subtitle { font: 20px Arial, sans-serif; fill: #53677f; }
+    </style>
+    <marker id="arrowHead" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#63758a"/>
+    </marker>
+    <marker id="arrowHeadRed" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M 0 0 L 14 7 L 0 14 z" fill="#c65b5b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1680" height="860" rx="28"/>
+  <text class="title" x="60" y="62">GEO Agent Workflow Lab</text>
+  <text class="subtitle" x="60" y="96">From AI-search baseline collection to evidence review, media pricing, and human-gated release preflight.</text>
+
+  <rect class="lane" x="40" y="130" width="520" height="650" rx="22"/>
+  <rect class="lane" x="580" y="130" width="520" height="650" rx="22"/>
+  <rect class="lane" x="1120" y="130" width="520" height="650" rx="22"/>
+
+  <text class="laneTitle" x="70" y="172">1. Collect Evidence</text>
+  <text class="laneTitle" x="610" y="172">2. Analyze and Decide</text>
+  <text class="laneTitle" x="1150" y="172">3. Prepare Release Safely</text>
+
+  <rect class="node nodeBlue" x="95" y="225" width="360" height="100" rx="18"/>
+  <text class="nodeText" x="125" y="265">Question Set</text>
+  <text class="subText" x="125" y="295">User intents, keywords, batches</text>
+
+  <rect class="node nodeBlue" x="95" y="380" width="360" height="120" rx="18"/>
+  <text class="nodeText" x="125" y="420">AI Answer Collection</text>
+  <text class="subText" x="125" y="450">Web providers + API provider</text>
+  <text class="smallText" x="125" y="478">Doubao / Qwen / DeepSeek / Stub</text>
+
+  <rect class="node nodeBlue" x="95" y="555" width="360" height="130" rx="18"/>
+  <text class="nodeText" x="125" y="595">Artifacts and Guardrails</text>
+  <text class="subText" x="125" y="625">HTML, answer, references</text>
+  <text class="smallText" x="125" y="653">SQLite / JSONL / retry state</text>
+
+  <rect class="node nodeGreen" x="675" y="225" width="360" height="110" rx="18"/>
+  <text class="nodeText" x="705" y="265">Citation Extraction</text>
+  <text class="subText" x="705" y="295">DOM / API / text repair</text>
+  <text class="smallText" x="705" y="318">No need to ask model again</text>
+
+  <rect class="node nodeGreen" x="675" y="405" width="360" height="115" rx="18"/>
+  <text class="nodeText" x="705" y="445">Analyst Review</text>
+  <text class="subText" x="705" y="475">Visibility, sources, gaps</text>
+  <text class="smallText" x="705" y="498">Optional Feishu sync</text>
+
+  <rect class="node nodeGreen" x="675" y="590" width="360" height="110" rx="18"/>
+  <text class="nodeText" x="705" y="630">Content / Media Plan</text>
+  <text class="subText" x="705" y="660">Prioritize actions from evidence</text>
+
+  <rect class="node nodeOrange" x="1215" y="225" width="360" height="110" rx="18"/>
+  <text class="nodeText" x="1245" y="265">Media Price Compare</text>
+  <text class="subText" x="1245" y="295">Map channel and media type</text>
+
+  <rect class="node nodeOrange" x="1215" y="405" width="360" height="110" rx="18"/>
+  <text class="nodeText" x="1245" y="445">Editor Preparation</text>
+  <text class="subText" x="1245" y="475">Draft, media, checks, report</text>
+
+  <path class="node nodeRed" d="M1395 585 L1565 665 L1395 745 L1225 665 Z"/>
+  <text class="nodeText" x="1310" y="656">Human Approval</text>
+  <text class="subText" x="1320" y="688">Required before release</text>
+
+  <rect class="node nodeRed" x="1215" y="785" width="360" height="54" rx="18"/>
+  <text class="nodeText" x="1245" y="820">Stop Before Payment / Publishing</text>
+
+  <path class="arrow" d="M275 325 L275 372"/>
+  <path class="arrow" d="M275 500 L275 547"/>
+  <path class="arrow" d="M455 620 C560 620 560 280 667 280"/>
+  <path class="arrow" d="M855 335 L855 397"/>
+  <path class="arrow" d="M855 520 L855 582"/>
+  <path class="arrow" d="M1035 645 C1110 645 1110 280 1207 280"/>
+  <path class="arrow" d="M1395 335 L1395 397"/>
+  <path class="arrow" d="M1395 515 L1395 575"/>
+  <path class="arrow" d="M1395 745 L1395 778"/>
+
+  <path class="loop" d="M1225 665 C1065 790 505 795 275 690"/>
+  <text class="label" x="760" y="804">Needs revision loops back to questions / plan</text>
+
+  <text class="smallText" x="85" y="742">Tool: geo-web-collector</text>
+  <text class="smallText" x="630" y="742">Tool: geo-web-collector + review workflow</text>
+  <text class="smallText" x="1170" y="742">Tools: price assistant + release preflight</text>
+</svg>
