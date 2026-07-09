@@ -1,0 +1,14 @@
+{
+  "name": "soft-publish-price-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "compare": "node src/index.js compare",
+    "prepare": "node src/index.js prepare-editor"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

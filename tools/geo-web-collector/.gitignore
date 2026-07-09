@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.sqlite
+*.sqlite3
+profiles/*
+!profiles/.gitkeep
+runs/*
+!runs/.gitkeep
+playwright/.auth/

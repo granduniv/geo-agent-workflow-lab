@@ -1,0 +1,4 @@
+data/reports/*.json
+data/tasks/*.json
+.DS_Store
+node_modules/

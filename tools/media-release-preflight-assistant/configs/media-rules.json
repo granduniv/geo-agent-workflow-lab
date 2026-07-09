@@ -1,0 +1,20 @@
+{
+  "defaultMediaType": 2,
+  "defaultSort": 5,
+  "maxPagesPerRun": 2,
+  "maxCandidates": 40,
+  "preferFields": [
+    "mediaId",
+    "id",
+    "mediaName",
+    "name",
+    "price",
+    "area",
+    "industryType",
+    "baiduWeight",
+    "baiduPageRate",
+    "baiduNewsRate",
+    "caseUrl",
+    "remark"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "structure": "企业名称-备注类型-关键信息",
+  "homeDecoration": [
+    "企业信息",
+    "装饰效果",
+    "实际案例"
+  ],
+  "forbiddenExamples": [
+    "IMG_001",
+    "微信图片",
+    "未命名"
+  ]
+}

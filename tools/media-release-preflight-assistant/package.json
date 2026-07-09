@@ -1,0 +1,16 @@
+{
+  "name": "mjqishi-browser-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "媒介骑士 API + 浏览器混合流程助手，本地安全执行版。",
+  "scripts": {
+    "start": "node src/index.js",
+    "doctor": "node src/index.js doctor",
+    "test": "node test/run-tests.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "UNLICENSED"
+}

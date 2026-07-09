@@ -1,0 +1,47 @@
+{
+  "taskId": "mjq-sample-001",
+  "title": "Example Co发布示例稿件",
+  "companyName": "Example Co",
+  "content": "<p>这是一篇用于验证媒介骑士发稿流程的示例正文。</p><p>真实执行前请替换为正式稿件内容。</p>",
+  "budget": 3000,
+  "mediaCount": 3,
+  "keyword": "家装",
+  "filters": {
+    "mediaType": 2,
+    "keyword": "家装",
+    "priceRange": "0-1000",
+    "sort": 5,
+    "params": []
+  },
+  "requirements": 0,
+  "images": [
+    {
+      "localFile": "/absolute/path/to/image-1.jpg",
+      "insertAfter": "第一段后",
+      "suggestedName": "Example Co-实际案例-广州天河现代风格落地效果图"
+    }
+  ],
+  "candidateMedia": [
+    {
+      "mediaId": "10001",
+      "mediaName": "广东家居示例网",
+      "price": 280,
+      "area": "广东",
+      "industryType": "家居装修"
+    },
+    {
+      "mediaId": "10002",
+      "mediaName": "华南装饰示例频道",
+      "price": 360,
+      "area": "广东",
+      "industryType": "家居装修"
+    },
+    {
+      "mediaId": "10003",
+      "mediaName": "广州生活示例资讯",
+      "price": 420,
+      "area": "广东",
+      "industryType": "生活家居"
+    }
+  ]
+}

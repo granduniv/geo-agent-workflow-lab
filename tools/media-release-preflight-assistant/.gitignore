@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+data/tasks/*.json
+data/reports/*.json
+*.log
+.DS_Store
+node_modules/
